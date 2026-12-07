@@ -1,0 +1,41 @@
+\documentclass[12pt]{report}
+
+% ----- Packages -----
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{mathptmx}       % police Times New Roman (comme le modele Word)
+\usepackage{xcolor}
+\usepackage{sectsty}        % pour colorer les titres
+
+% ----- Couleur bleue des titres (comme le modele Word) -----
+\definecolor{bleu}{HTML}{365F91}
+\chapterfont{\color{bleu}}
+\sectionfont{\color{bleu}}
+\subsectionfont{\color{bleu}}
+
+\begin{document}
+
+% ----- Page de garde (Malak) -----
+\input{pages/titre}
+
+% ----- Debut du rapport -----
+\input{pages/remerciements}
+\input{pages/resume}
+\tableofcontents
+\input{pages/introduction}
+
+% ----- Chapitres : chacune son fichier et sa branche -----
+\input{chapitres/chapitre1}   % Fatima
+\input{chapitres/chapitre2}   % Malak
+\input{chapitres/chapitre3}   % Btissam
+\input{chapitres/chapitre4}   % Aicha
+
+% ----- Fin du rapport (Malak) -----
+\input{pages/conclusion}
+\input{pages/references}
+
+\end{document}
