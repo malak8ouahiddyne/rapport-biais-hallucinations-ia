@@ -1,27 +1,170 @@
 % CHAPITRE 2 - ecrit par : Malak OUAHIDDYNE
-% ---------------- AIDE (commandes du cours) ----------------
-% Liste a puces :   \begin{itemize} \item Idee \end{itemize}
-% Liste numerotee : \begin{enumerate} \item Etape \end{enumerate}
-% Gras :            \textbf{mot}
-% Formule :         $E=mc^2$   ou   \[ \frac{a+b}{c} \]
-% Image :           \includegraphics[width=0.6\textwidth]{images/schema.png}
-% ------------------------------------------------------------
 
 \chapter{LES BIAIS ET LES HALLUCINATIONS : ORIGINES ET MÉCANISMES}
 
+Le chapitre précédent a montré qu'un système d'intelligence artificielle apprend à partir de données et cherche à réduire ses erreurs. Ce chapitre explique \textbf{d'où viennent} les biais et les hallucinations, et \textbf{par quels mécanismes} ils apparaissent à l'intérieur des modèles.
+
 \section{Le cycle de vie d'un système d'IA}
 
-Écrire ici.
+Un système d'intelligence artificielle n'est pas créé en une seule fois : il est construit en plusieurs étapes successives. Il est important de bien connaître ces étapes, car une erreur ou un biais peut apparaître à chacune d'elles et se transmettre jusqu'au résultat final.
+
+\begin{enumerate}
+  \item \textbf{La collecte des données} : on rassemble des milliers, parfois des millions, de textes, d'images ou de chiffres qui serviront d'exemples au modèle. Si certains groupes de personnes sont absents ou peu présents dans ces données, elles sont déséquilibrées et le modèle fonctionnera moins bien pour eux.
+  \item \textbf{L'annotation} : des personnes ajoutent des étiquettes aux données, par exemple « chat » sur une photo ou « message offensant » sur un commentaire. Ces personnes peuvent, sans le vouloir, transmettre leurs propres préjugés à travers leurs choix.
+  \item \textbf{L'entraînement} : le modèle apprend à partir des exemples en cherchant à réduire ses erreurs. Si l'objectif choisi par les concepteurs ne tient compte que de la précision globale, le modèle peut négliger les cas rares ou les groupes minoritaires.
+  \item \textbf{L'utilisation} : le modèle est mis à la disposition de vraies personnes. S'il est utilisé dans un contexte différent de celui pour lequel il a été conçu, par exemple dans un autre pays ou une autre langue, ses erreurs peuvent augmenter.
+\end{enumerate}
+
+Ainsi, aucune étape de la construction d'un système d'IA n'est totalement neutre. Les biais et les hallucinations naissent souvent de l'accumulation de petits choix faits tout au long de ce cycle.
 
 \section{Origines des biais}
 
-Écrire ici.
+\subsection{Les données d'entraînement}
+
+La source principale des biais est la donnée elle-même. Un modèle apprend les régularités présentes dans ses exemples, y compris les inégalités qui existent dans la société. On distingue plusieurs types de biais liés aux données :
+
+\begin{itemize}
+  \item \textbf{Biais historique} : les données reflètent des discriminations du passé. Si une entreprise a surtout recruté des hommes pendant dix ans, un modèle entraîné sur ses anciens recrutements apprendra à favoriser les hommes.
+  \item \textbf{Biais de représentation} : certains groupes sont peu présents dans les données. Un ensemble de photos contenant surtout des visages à peau claire donnera un modèle moins précis sur les visages à peau foncée.
+  \item \textbf{Biais de mesure} : la variable utilisée est un mauvais indicateur de ce que l'on veut mesurer. Par exemple, le nombre d'arrestations dans un quartier ne mesure pas seulement la criminalité, mais aussi la présence de la police.
+  \item \textbf{Biais d'échantillonnage} : les données sont collectées d'une manière qui oublie certaines personnes. Une enquête réalisée uniquement sur Internet ignore ceux qui n'y ont pas accès.
+  \item \textbf{Biais linguistique} : la plupart des textes disponibles sur Internet sont en anglais. Les langues comme l'arabe, l'amazighe ou la darija, ainsi que les cultures qui leur sont liées, sont donc beaucoup moins bien représentées.
+\end{itemize}
+
+\subsection{L'annotation et la conception}
+
+Les étiquettes des données sont souvent ajoutées par des humains. Deux personnes peuvent juger différemment si un commentaire est « offensant », selon leur culture ou leur langue. Par exemple, une expression courante en darija peut être classée à tort comme agressive par une personne qui ne parle pas ce dialecte.
+
+De plus, les concepteurs font des choix importants : quelles données utiliser, quel objectif donner au modèle, sur quelle population le tester. Une équipe peu diverse risque de ne pas voir certains problèmes, simplement parce qu'elle ne les vit pas elle-même.
+
+\subsection{Les biais humains}
+
+Certains biais viennent des personnes qui utilisent l'IA :
+\begin{itemize}
+  \item \textbf{le biais d'automatisation} : la tendance à faire plus confiance à une machine qu'à son propre jugement ;
+  \item \textbf{le biais de confirmation} : la tendance à accepter plus facilement une réponse qui confirme ce que l'on pensait déjà.
+\end{itemize}
+Ces biais humains renforcent les biais des algorithmes : une décision injuste proposée par la machine est moins souvent remise en question.
+
+\subsection{Les représentations des mots}
+
+Pour qu'un ordinateur puisse traiter un texte, chaque mot est transformé en une liste de nombres appelée \textbf{vecteur}. Deux mots qui ont un sens proche ont des vecteurs proches. On mesure cette proximité entre deux vecteurs $\vec{u}$ et $\vec{v}$ avec la \textbf{similarité cosinus} :
+\[
+  \cos(\vec{u}, \vec{v}) = \frac{\vec{u} \cdot \vec{v}}{\|\vec{u}\| \times \|\vec{v}\|}
+\]
+Le résultat est proche de $1$ quand les deux mots sont très liés, et proche de $0$ quand ils n'ont pas de rapport.
+
+Ces vecteurs sont appris automatiquement à partir de grandes quantités de textes. Ils absorbent donc aussi les stéréotypes présents dans la langue. Une étude célèbre, publiée en 2016, a montré que dans des vecteurs appris sur des articles de presse, l'analogie « homme est à programmeur ce que femme est à \ldots » donnait comme réponse « femme au foyer ». Personne n'a programmé ce stéréotype : le modèle l'a appris tout seul, parce qu'il était fréquent dans les textes.
+
+Le même phénomène existe pour les métiers : des mots comme « ingénieur » ou « directeur » sont souvent plus proches du masculin, et des mots comme « infirmière » ou « secrétaire » plus proches du féminin. Lorsqu'un modèle de langage utilise ces représentations pour écrire un texte ou trier des candidatures, il risque de reproduire ces associations.
+
+\subsection{L'amplification par le modèle}
+
+Le modèle ne se contente pas de copier les biais : il peut les \textbf{amplifier}. En cherchant à réduire son erreur globale, il donne plus d'importance aux cas les plus nombreux. Si un groupe majoritaire représente une proportion $p$ des données, l'erreur totale $L$ du modèle s'écrit :
+\[
+  L = p \cdot L_{\text{majoritaire}} + (1-p) \cdot L_{\text{minoritaire}}
+\]
+
+Prenons un exemple avec $p = 0{,}9$, une erreur de $5\,\%$ sur le groupe majoritaire et de $30\,\%$ sur le groupe minoritaire :
+\begin{align*}
+L &= 0{,}9 \times 0{,}05 + 0{,}1 \times 0{,}30 \\
+  &= 0{,}045 + 0{,}030 \\
+  &= 0{,}075
+\end{align*}
+
+L'erreur globale n'est que de $7{,}5\,\%$ : le modèle semble bon, alors qu'il se trompe six fois plus souvent sur le groupe minoritaire.
+
+\subsection{Les boucles de rétroaction}
+
+Une fois utilisé, un système peut produire de nouvelles données qui servent à le réentraîner. C'est ce qu'on appelle une \textbf{boucle de rétroaction} :
+\begin{enumerate}
+  \item le système envoie plus de patrouilles de police dans un quartier jugé « à risque » ;
+  \item plus de patrouilles entraînent plus d'infractions constatées dans ce quartier ;
+  \item ces nouvelles données confirment que le quartier est « à risque » ;
+  \item le système y envoie encore plus de patrouilles.
+\end{enumerate}
+Le biais de départ se renforce ainsi tout seul avec le temps.
 
 \section{Mécanismes des hallucinations}
 
-Écrire ici.
+Une hallucination se produit lorsqu'un modèle de langage produit une information fausse ou inventée, tout en la présentant comme vraie. Pour comprendre pourquoi cela arrive, il faut regarder comment un modèle de langage fabrique ses réponses.
+
+\subsection{La prédiction du mot suivant}
+
+Un grand modèle de langage écrit un texte mot par mot. À chaque étape, il calcule un score $z_i$ pour chaque mot possible, puis le transforme en probabilité avec la fonction \textit{softmax} :
+\[
+  P(w_i) = \frac{e^{z_i / T}}{\sum_{j=1}^{V} e^{z_j / T}}
+\]
+où $V$ est le nombre de mots du vocabulaire et $T$ la \textbf{température}. Une température élevée rend le choix plus aléatoire et plus « créatif », mais elle augmente aussi le risque d'erreur.
+
+Le point essentiel est le suivant : le modèle choisit un mot \textbf{probable}, et non un mot \textbf{vrai}. Il n'a pas de mécanisme interne qui vérifie les faits. Quand il ne « sait » pas, il produit quand même une phrase qui semble correcte.
+
+\subsection{Le choix du mot suivant}
+
+Le choix du mot à partir des probabilités peut se faire de plusieurs façons :
+\begin{itemize}
+  \item \textbf{le choix glouton} : on prend toujours le mot le plus probable ; le texte est plus sûr mais répétitif ;
+  \item \textbf{l'échantillonnage} : on tire le mot au hasard selon les probabilités ; le texte est plus varié, mais un mot peu probable et faux peut être choisi ;
+  \item \textbf{l'échantillonnage limité (top-$p$)} : on tire au hasard seulement parmi les mots les plus probables, jusqu'à atteindre une probabilité totale $p$ ; c'est un compromis entre variété et sécurité.
+\end{itemize}
+Quelle que soit la méthode, le modèle ne vérifie jamais si le mot choisi correspond à la réalité.
+
+\subsection{Les limites des connaissances}
+
+\begin{itemize}
+  \item \textbf{Connaissances rares} : un fait qui apparaît très peu dans les données, comme la date de naissance d'une personne peu connue, est mal mémorisé. Le modèle complète alors avec une valeur qui semble plausible.
+  \item \textbf{Date de coupure} : le modèle ne connaît pas les événements qui ont eu lieu après la fin de ses données d'entraînement.
+  \item \textbf{Données fausses} : Internet contient des erreurs et des rumeurs, que le modèle peut apprendre comme si c'étaient des faits.
+\end{itemize}
+
+\subsection{Un entraînement qui récompense la réponse}
+
+Les méthodes d'évaluation des modèles encouragent aussi les hallucinations. Les tests notent souvent une réponse comme juste ou fausse, sans récompenser la réponse « je ne sais pas ». C'est comme un QCM sans points négatifs : il vaut toujours mieux deviner que ne rien répondre.
+
+Si le modèle a une probabilité $q$ de deviner juste, son score moyen est :
+\[
+  \text{score} = \begin{cases} q & \text{s'il devine} \\ 0 & \text{s'il répond « je ne sais pas »} \end{cases}
+\]
+Comme $q$ est toujours supérieur à $0$, le modèle a intérêt à deviner.
+
+\subsection{La complaisance et l'effet boule de neige}
+
+Pendant son entraînement, le modèle apprend à donner des réponses qui plaisent aux utilisateurs. Il peut alors devenir \textbf{complaisant}, c'est-à-dire confirmer une idée fausse contenue dans la question au lieu de la corriger. Par exemple, à la question « Pourquoi Ibn Battuta a-t-il inventé la boussole ? », un modèle complaisant peut inventer une explication, alors qu'Ibn Battuta était un voyageur et non l'inventeur de la boussole.
+
+Enfin, comme chaque mot dépend des mots précédents, une petite erreur au début d'une réponse, comme un mauvais nom ou une fausse date, est reprise dans la suite. Le modèle construit alors un raisonnement cohérent autour d'une base fausse : c'est l'\textbf{effet boule de neige}.
+
+\subsection{Un exemple pour comprendre}
+
+Imaginons qu'on demande à un modèle : « Quelle est la date de naissance de Mohamed X., professeur dans un petit lycée de Dakhla ? ». Cette personne n'apparaît presque jamais sur Internet, donc le modèle n'a aucune information fiable à son sujet. Pourtant, il sait qu'une réponse à ce type de question ressemble généralement à « Il est né le 12 mars 1975 ». Il va donc produire une phrase de cette forme, avec une date qui \textbf{semble} correcte mais qui est entièrement inventée.
+
+Ce qui rend l'hallucination dangereuse, c'est que :
+\begin{itemize}
+  \item la phrase est bien écrite et grammaticalement correcte ;
+  \item le ton est sûr de lui, sans aucun signe de doute ;
+  \item l'utilisateur ne connaît pas la vraie réponse et ne peut donc pas repérer l'erreur.
+\end{itemize}
+C'est pour cette raison qu'il faut toujours vérifier les informations importantes données par une IA dans une source fiable.
 
 \section{Synthèse du chapitre}
 
-Écrire ici.
+Le tableau suivant résume les origines et les mécanismes étudiés dans ce chapitre :
+
+\begin{center}
+\begin{tabular}{|l|p{5.2cm}|p{5.2cm}|}
+\hline
+ & \textbf{Biais} & \textbf{Hallucinations} \\
+\hline
+\textbf{Origine} & Données déséquilibrées ou historiques & Prédiction du mot le plus probable \\
+\hline
+\textbf{Mécanisme} & Reproduction et amplification des inégalités & Texte plausible sans vérification des faits \\
+\hline
+\textbf{Aggravation} & Biais humains, boucles de rétroaction & Évaluation qui récompense la réponse, complaisance \\
+\hline
+\textbf{Étape critique} & Collecte et annotation des données & Génération du texte \\
+\hline
+\end{tabular}
+\end{center}
+
+En conclusion, les biais et les hallucinations ont une origine commune : un modèle statistique reproduit ce qui est \textbf{fréquent} dans ses données, et non ce qui est \textbf{juste} ou \textbf{vrai}. Le chapitre suivant présente des définitions précises de ces deux phénomènes et montre comment ils se manifestent dans des situations réelles.
+
 
