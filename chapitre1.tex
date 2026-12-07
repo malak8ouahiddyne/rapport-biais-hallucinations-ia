@@ -6,26 +6,373 @@
 % Formule :         $E=mc^2$   ou   \[ \frac{a+b}{c} \]
 % Image :           \includegraphics[width=0.6\textwidth]{images/schema.png}
 % ------------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
 
+% Colonne flexible alignée à gauche pour les tableaux
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \chapter{LES FONDEMENTS DE L'INTELLIGENCE ARTIFICIELLE}
 
+%==================================================
 \section{Définition de l'intelligence artificielle}
 
-Écrire ici.
+L'intelligence artificielle (IA) désigne l'ensemble des théories et des
+techniques visant à concevoir des systèmes informatiques capables
+d'accomplir des tâches qui requièrent habituellement l'intelligence
+humaine : perception, raisonnement, apprentissage, prise de décision,
+compréhension et production du langage.
 
+Le terme a été introduit en 1956 par John McCarthy. On distingue
+généralement trois niveaux, présentés dans le tableau~\ref{tab:types-ia}.
+
+\begin{table}[H]
+\centering
+\caption{Les différents niveaux d'intelligence artificielle}
+\label{tab:types-ia}
+\begin{tabularx}{\textwidth}{>{\bfseries}l Y l}
+\toprule
+\textbf{Type} & \textbf{Description} & \textbf{Statut} \\
+\midrule
+IA faible (étroite) & Spécialisée dans une tâche précise : reconnaissance
+d'images, traduction, recommandation. & Existe aujourd'hui \\
+\addlinespace
+IA générale (AGI) & Capable d'accomplir n'importe quelle tâche
+intellectuelle humaine. & Hypothétique \\
+\addlinespace
+Superintelligence & Dépasserait les capacités humaines dans tous les
+domaines. & Théorique \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La figure~\ref{fig:ia-ml-dl} montre la relation d'inclusion entre les
+trois notions les plus souvent confondues : l'intelligence artificielle,
+l'apprentissage automatique et l'apprentissage profond.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \draw[fill=blue!10, draw=blue!60!black, thick] (0,0) circle (3.2cm);
+  \node[font=\bfseries] at (0,2.7) {Intelligence artificielle};
+
+  \draw[fill=green!15, draw=green!50!black, thick] (0,-0.6) circle (2.3cm);
+  \node[font=\bfseries\small, align=center] at (0,0.95)
+    {Apprentissage\\automatique};
+
+  \draw[fill=orange!20, draw=orange!70!black, thick] (0,-1.2) circle (1.4cm);
+  \node[font=\bfseries\small, align=center] at (0,-1.2)
+    {Apprentissage\\profond};
+\end{tikzpicture}
+\caption{Relation entre IA, apprentissage automatique et apprentissage profond}
+\label{fig:ia-ml-dl}
+\end{figure}
+
+%==================================================
 \section{Bref historique}
 
-Écrire ici.
+L'histoire de l'IA alterne des périodes d'enthousiasme et des phases de
+désillusion, appelées \og hivers de l'IA \fg{}. La figure~\ref{fig:frise}
+résume les grandes étapes (l'échelle de temps n'est pas respectée).
 
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[every node/.style={font=\scriptsize}]
+  \draw[-{Stealth}, thick] (0,0) -- (15.4,0);
+
+  % Événements au-dessus de la ligne
+  \foreach \x in {0.8, 4.6, 8.4, 12.2} { \fill (\x,0) circle (2pt); }
+  % Événements en dessous de la ligne
+  \foreach \x in {2.7, 6.5, 10.3, 14.1} { \fill (\x,0) circle (2pt); }
+
+  \node[above, align=center, text width=3.2cm] at (0.8,0.2)
+    {\textbf{1950}\\Test de Turing};
+  \node[below, align=center, text width=3.2cm] at (2.7,-0.2)
+    {\textbf{1956}\\Conférence de Dartmouth};
+  \node[above, align=center, text width=3.2cm] at (4.6,0.2)
+    {\textbf{1958}\\Perceptron de Rosenblatt};
+  \node[below, align=center, text width=3.2cm] at (6.5,-0.2)
+    {\textbf{1997}\\Deep Blue bat Kasparov};
+  \node[above, align=center, text width=3.2cm] at (8.4,0.2)
+    {\textbf{2012}\\AlexNet remporte ImageNet};
+  \node[below, align=center, text width=3.2cm] at (10.3,-0.2)
+    {\textbf{2016}\\AlphaGo bat Lee Sedol};
+  \node[above, align=center, text width=3.2cm] at (12.2,0.2)
+    {\textbf{2017}\\Architecture Transformer};
+  \node[below, align=center, text width=3.2cm] at (14.1,-0.2)
+    {\textbf{2022}\\Arrivée de ChatGPT};
+\end{tikzpicture}%
+}
+\caption{Frise chronologique de l'intelligence artificielle}
+\label{fig:frise}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Principales étapes de l'histoire de l'IA}
+\label{tab:histoire}
+\begin{tabularx}{\textwidth}{>{\bfseries}l Y}
+\toprule
+\textbf{Date} & \textbf{Événement} \\
+\midrule
+1950 & Alan Turing publie \textit{Computing Machinery and Intelligence}
+et propose le test de Turing. \\
+1956 & La conférence de Dartmouth marque la naissance officielle de l'IA
+en tant que discipline. \\
+1958 & Frank Rosenblatt invente le perceptron, ancêtre des réseaux de
+neurones. \\
+1970--1980 & Essor des systèmes experts, suivi de deux périodes de
+ralentissement des financements (hivers de l'IA). \\
+1997 & Le programme Deep Blue d'IBM bat le champion du monde d'échecs
+Garry Kasparov. \\
+2012 & AlexNet remporte la compétition ImageNet et lance l'ère de
+l'apprentissage profond. \\
+2016 & AlphaGo (DeepMind) bat Lee Sedol au jeu de go. \\
+2017 & Publication de l'architecture \textit{Transformer}
+(\textit{Attention Is All You Need}). \\
+2022 & ChatGPT popularise l'IA générative auprès du grand public. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%==================================================
 \section{Les grandes familles de l'IA}
 
-Écrire ici.
+\subsection{L'IA symbolique}
+Fondée sur des règles et de la logique explicites, elle représente la
+connaissance sous forme de symboles manipulables (systèmes experts,
+moteurs d'inférence). Elle est transparente mais peu adaptable.
 
+\subsection{L'apprentissage automatique (\textit{machine learning})}
+Les systèmes apprennent à partir de données plutôt que de règles écrites
+à la main. La figure~\ref{fig:paradigmes} présente les trois grands
+paradigmes.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners, align=center, text width=3.8cm,
+              minimum height=1.2cm, font=\small, thick},
+  fleche/.style={-{Stealth}, thick}
+]
+  \node[box, fill=green!15, font=\bfseries\small] (root) at (0,0)
+    {Apprentissage automatique};
+  \node[box, fill=blue!10] (sup) at (-4.6,-2.6)
+    {\textbf{Supervisé}\\données étiquetées\\(classification, régression)};
+  \node[box, fill=blue!10] (nonsup) at (0,-2.6)
+    {\textbf{Non supervisé}\\données non étiquetées\\(clustering)};
+  \node[box, fill=blue!10] (renf) at (4.6,-2.6)
+    {\textbf{Par renforcement}\\essais et erreurs\\(maximiser une récompense)};
+
+  \draw[fleche] (root.south) -- (sup.north);
+  \draw[fleche] (root.south) -- (nonsup.north);
+  \draw[fleche] (root.south) -- (renf.north);
+\end{tikzpicture}
+\caption{Les trois paradigmes de l'apprentissage automatique}
+\label{fig:paradigmes}
+\end{figure}
+
+\subsection{L'apprentissage profond (\textit{deep learning})}
+Sous-ensemble de l'apprentissage automatique reposant sur des réseaux de
+neurones à plusieurs couches. Il excelle dans le traitement des images,
+du son et du texte (réseaux convolutifs, récurrents, Transformers).
+
+\subsection{L'IA générative}
+Elle produit de nouveaux contenus (texte, images, audio, code, vidéo) à
+partir de ce qu'elle a appris des données d'entraînement : modèles de
+langage, modèles de diffusion, réseaux antagonistes génératifs (GAN).
+
+\subsection{L'IA hybride (neuro-symbolique)}
+Elle combine la capacité d'apprentissage des réseaux de neurones et la
+rigueur du raisonnement symbolique.
+
+\begin{table}[H]
+\centering
+\caption{Comparaison des grandes familles de l'IA}
+\label{tab:familles}
+\begin{tabularx}{\textwidth}{>{\bfseries}l Y Y Y}
+\toprule
+\textbf{Famille} & \textbf{Principe} & \textbf{Atouts} &
+\textbf{Limites} \\
+\midrule
+IA symbolique & Règles et logique explicites & Transparence,
+raisonnement vérifiable & Peu adaptable, règles coûteuses à écrire \\
+\addlinespace
+Apprentissage automatique & Apprentissage à partir de données &
+Adaptable, performant sur de nombreuses tâches & Dépend de la
+qualité des données \\
+\addlinespace
+Apprentissage profond & Réseaux de neurones multicouches & Excellent
+sur images, son et texte & Besoin de grandes données et de forte
+puissance de calcul \\
+\addlinespace
+IA générative & Création de nouveaux contenus & Polyvalence,
+créativité apparente & Hallucinations, risques de mésusage \\
+\addlinespace
+IA hybride & Apprentissage et raisonnement symbolique combinés &
+Meilleure explicabilité & Conception plus complexe \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%==================================================
 \section{Les grands modèles de langage (LLM)}
 
-Écrire ici.
+Un grand modèle de langage (\textit{Large Language Model}, LLM) est un
+réseau de neurones de très grande taille, entraîné sur d'immenses corpus
+de textes pour prédire le mot (ou \textit{token}) suivant dans une
+séquence. De cette tâche simple émergent des capacités variées :
+rédaction, traduction, résumé, raisonnement, génération de code.
 
+\subsection{Principe de fonctionnement}
+
+La figure~\ref{fig:llm} résume le traitement d'une requête par un LLM.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners, align=center, text width=2.2cm,
+              minimum height=1.3cm, font=\small, thick, fill=blue!10},
+  fleche/.style={-{Stealth}, thick}
+]
+  \node[box] (a) {Texte d'entrée};
+  \node[box, right=0.7cm of a] (b) {Tokenisation et vecteurs};
+  \node[box, right=0.7cm of b, fill=orange!20] (c)
+    {Transformer (attention)};
+  \node[box, right=0.7cm of c] (d) {Probabilités sur le vocabulaire};
+  \node[box, right=0.7cm of d, fill=green!15] (e) {Token suivant};
+
+  \draw[fleche] (a) -- (b);
+  \draw[fleche] (b) -- (c);
+  \draw[fleche] (c) -- (d);
+  \draw[fleche] (d) -- (e);
+
+  % Boucle de génération
+  \draw[fleche, dashed] (e.south) -- ++(0,-0.9) -| (a.south);
+  \node[font=\scriptsize] at ($(c.south)+(0,-1.15)$)
+    {le token généré est ajouté à l'entrée};
+\end{tikzpicture}%
+}
+\caption{Fonctionnement simplifié d'un grand modèle de langage}
+\label{fig:llm}
+\end{figure}
+
+Les étapes clés sont les suivantes :
+\begin{itemize}
+    \item \textbf{Tokenisation} : le texte est découpé en unités (tokens)
+    converties en vecteurs numériques.
+    \item \textbf{Architecture Transformer} : le mécanisme d'\textit{attention}
+    permet au modèle de pondérer l'importance de chaque mot par rapport
+    aux autres dans le contexte.
+    \item \textbf{Pré-entraînement} : apprentissage non supervisé sur de
+    vastes volumes de données.
+    \item \textbf{Ajustement (\textit{fine-tuning})} et alignement :
+    adaptation à des tâches précises et à des préférences humaines, par
+    exemple via l'apprentissage par renforcement à partir de retours
+    humains (RLHF).
+\end{itemize}
+
+\subsection{Exemples de LLM}
+
+\begin{table}[H]
+\centering
+\caption{Exemples de grands modèles de langage}
+\label{tab:llm}
+\begin{tabularx}{\textwidth}{>{\bfseries}l l Y}
+\toprule
+\textbf{Modèle} & \textbf{Développeur} & \textbf{Remarque} \\
+\midrule
+GPT & OpenAI & Famille de modèles à l'origine de ChatGPT \\
+Claude & Anthropic & Famille de modèles conçus avec un accent sur la
+sécurité \\
+Gemini & Google & Modèles multimodaux (texte, image, audio) \\
+Llama & Meta & Modèles à poids ouverts \\
+Mistral & Mistral AI & Entreprise française, modèles ouverts et
+commerciaux \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Limites propres aux LLM}
+Les LLM peuvent produire des \textit{hallucinations} (informations
+plausibles mais fausses), reproduire les biais présents dans leurs
+données, et ne disposent pas de connaissances à jour au-delà de leur date
+d'entraînement, sauf s'ils sont connectés à des outils de recherche.
+
+%==================================================
 \section{Domaines d'application et limites}
 
-Écrire ici.
+\subsection{Domaines d'application}
+
+\begin{table}[H]
+\centering
+\caption{Principaux domaines d'application de l'IA}
+\label{tab:applications}
+\begin{tabularx}{\textwidth}{>{\bfseries}l Y}
+\toprule
+\textbf{Domaine} & \textbf{Applications} \\
+\midrule
+Santé & Aide au diagnostic par imagerie médicale, découverte de
+médicaments \\
+Industrie & Maintenance prédictive, contrôle qualité, robotique \\
+Finance & Détection de fraude, évaluation des risques, trading
+algorithmique \\
+Transport & Véhicules autonomes, optimisation logistique \\
+Éducation & Tutorat personnalisé, aide à la rédaction \\
+Agriculture & Surveillance des cultures, prévision des rendements \\
+Services et commerce & Assistants virtuels, systèmes de recommandation \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Limites et enjeux}
+
+\begin{table}[H]
+\centering
+\caption{Principales limites de l'IA et pistes d'atténuation}
+\label{tab:limites}
+\begin{tabularx}{\textwidth}{>{\bfseries}l Y Y}
+\toprule
+\textbf{Limite} & \textbf{Description} & \textbf{Piste d'atténuation} \\
+\midrule
+Dépendance aux données & Qualité, quantité et représentativité
+conditionnent les performances. & Gouvernance et nettoyage des
+données \\
+\addlinespace
+Biais et discrimination & L'IA peut reproduire, voire amplifier, les
+biais des données. & Audits d'équité, jeux de données diversifiés \\
+\addlinespace
+Manque d'explicabilité & Les modèles profonds fonctionnent souvent
+comme des \og boîtes noires \fg{}. & IA explicable (XAI) \\
+\addlinespace
+Fiabilité & Erreurs, hallucinations, sensibilité aux perturbations. &
+Supervision humaine, vérification des sources \\
+\addlinespace
+Vie privée et sécurité & Protection des données personnelles, risques
+de détournement (désinformation, hypertrucage). & Chiffrement,
+anonymisation, cadre réglementaire \\
+\addlinespace
+Coût environnemental & Forte consommation énergétique à
+l'entraînement et au déploiement. & Modèles plus sobres, matériel
+efficient \\
+\addlinespace
+Enjeux juridiques et éthiques & Responsabilité, propriété
+intellectuelle. & Réglementation (par exemple le règlement européen sur
+l'IA) \\
+\addlinespace
+Impact sur l'emploi & Automatisation de certaines tâches, évolution des
+métiers. & Formation et reconversion \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
