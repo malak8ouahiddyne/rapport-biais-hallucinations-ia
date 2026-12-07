@@ -1,0 +1,40 @@
+\babel@toc {french}{}\relax 
+\contentsline {chapter}{REMERCIEMENTS}{1}{}%
+\contentsline {chapter}{RÉSUMÉ}{2}{}%
+\contentsline {chapter}{INTRODUCTION GÉNÉRALE}{5}{}%
+\contentsline {chapter}{\numberline {1}LES FONDEMENTS DE L'INTELLIGENCE ARTIFICIELLE}{6}{}%
+\contentsline {section}{\numberline {1.1}Définition de l'intelligence artificielle}{6}{}%
+\contentsline {section}{\numberline {1.2}Bref historique}{6}{}%
+\contentsline {section}{\numberline {1.3}Les grandes familles de l'IA}{6}{}%
+\contentsline {section}{\numberline {1.4}Les grands modèles de langage (LLM)}{6}{}%
+\contentsline {section}{\numberline {1.5}Domaines d'application et limites}{6}{}%
+\contentsline {chapter}{\numberline {2}LES BIAIS ET LES HALLUCINATIONS : ORIGINES ET MÉCANISMES}{7}{}%
+\contentsline {section}{\numberline {2.1}Le cycle de vie d'un système d'IA}{7}{}%
+\contentsline {section}{\numberline {2.2}Origines des biais}{7}{}%
+\contentsline {subsection}{\numberline {2.2.1}Les données d'entraînement}{8}{}%
+\contentsline {subsection}{\numberline {2.2.2}L'annotation et la conception}{8}{}%
+\contentsline {subsection}{\numberline {2.2.3}Les biais humains}{8}{}%
+\contentsline {subsection}{\numberline {2.2.4}Les représentations des mots}{8}{}%
+\contentsline {subsection}{\numberline {2.2.5}L'amplification par le modèle}{9}{}%
+\contentsline {subsection}{\numberline {2.2.6}Les boucles de rétroaction}{9}{}%
+\contentsline {section}{\numberline {2.3}Mécanismes des hallucinations}{10}{}%
+\contentsline {subsection}{\numberline {2.3.1}La prédiction du mot suivant}{10}{}%
+\contentsline {subsection}{\numberline {2.3.2}Le choix du mot suivant}{10}{}%
+\contentsline {subsection}{\numberline {2.3.3}Les limites des connaissances}{10}{}%
+\contentsline {subsection}{\numberline {2.3.4}Un entraînement qui récompense la réponse}{11}{}%
+\contentsline {subsection}{\numberline {2.3.5}La complaisance et l'effet boule de neige}{11}{}%
+\contentsline {subsection}{\numberline {2.3.6}Un exemple pour comprendre}{11}{}%
+\contentsline {section}{\numberline {2.4}Synthèse du chapitre}{11}{}%
+\contentsline {chapter}{\numberline {3}DÉFINITION, MANIFESTATIONS ET CAUSES}{13}{}%
+\contentsline {section}{\numberline {3.1}Les biais de l'IA}{13}{}%
+\contentsline {section}{\numberline {3.2}Les hallucinations de l'IA}{13}{}%
+\contentsline {section}{\numberline {3.3}Des manifestations aux causes}{13}{}%
+\contentsline {section}{\numberline {3.4}Les conséquences}{13}{}%
+\contentsline {chapter}{\numberline {4}SOLUTIONS ET PERSPECTIVES}{14}{}%
+\contentsline {section}{\numberline {4.1}Réduire les biais}{14}{}%
+\contentsline {section}{\numberline {4.2}Réduire les hallucinations}{14}{}%
+\contentsline {section}{\numberline {4.3}Le rôle de l'utilisateur et des entreprises}{14}{}%
+\contentsline {section}{\numberline {4.4}Le cadre réglementaire et éthique}{14}{}%
+\contentsline {section}{\numberline {4.5}Perspectives}{14}{}%
+\contentsline {chapter}{CONCLUSION GÉNÉRALE}{15}{}%
+\contentsline {chapter}{BIBLIOGRAPHIE / SOURCES}{16}{}%
