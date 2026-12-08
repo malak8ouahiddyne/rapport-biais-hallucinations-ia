@@ -1,27 +1,119 @@
-% CHAPITRE 3 - ecrit par : Btissam BOUZINE
-% ---------------- AIDE (commandes du cours) ----------------
-% Liste a puces :   \begin{itemize} \item Idee \end{itemize}
-% Liste numerotee : \begin{enumerate} \item Etape \end{enumerate}
-% Gras :            \textbf{mot}
-% Formule :         $E=mc^2$   ou   \[ \frac{a+b}{c} \]
-% Image :           \includegraphics[width=0.6\textwidth]{images/schema.png}
-% ------------------------------------------------------------
-
 \chapter{DÉFINITION, MANIFESTATIONS ET CAUSES}
 
-\section{Les biais de l'IA}
+Les biais et les hallucinations représentent deux phénomènes importants dans l'étude des limites de l'intelligence artificielle. Bien qu'ils soient parfois confondus, ils désignent deux problèmes différents. Les biais sont liés aux déséquilibres qui peuvent influencer les résultats d'un système, tandis que les hallucinations correspondent à la production d'informations incorrectes ou inventées.
 
-Écrire ici.
+Ces deux phénomènes peuvent apparaître dans différentes situations et avoir des conséquences sur la qualité des réponses produites. Ils ne sont pas toujours faciles à reconnaître, car les résultats peuvent être présentés dans un langage clair et convaincant, même lorsqu'ils contiennent des erreurs ou des informations injustes.
 
-\section{Les hallucinations de l'IA}
+Il est donc nécessaire de bien comprendre leurs caractéristiques afin de ne pas confondre leurs causes et leurs effets. Dans cette partie, nous allons nous intéresser aux définitions des biais et des hallucinations, à leurs principales causes ainsi qu'à leurs différentes manifestations. Des exemples concrets permettront d'illustrer ces phénomènes et de mieux comprendre comment ils apparaissent dans les systèmes d'intelligence artificielle.
+\section{Définitions des biais et des hallucinations}
+\subsection{Définition des biais de l'intelligence artificielle}
 
-Écrire ici.
+Un biais de l'intelligence artificielle est une tendance d'un système à produire des résultats déséquilibrés, injustes ou influencés par certaines caractéristiques. Cela signifie que le système ne traite pas toujours toutes les personnes ou toutes les situations de la même manière.
 
-\section{Des manifestations aux causes}
+Les biais peuvent apparaître lorsque les données utilisées pour entraîner un système ne représentent pas correctement la diversité des personnes et des situations. Ils peuvent également être liés aux préjugés et aux inégalités déjà présents dans la société.
 
-Écrire ici.
+Par exemple, imaginons une entreprise qui utilise un programme d'intelligence artificielle pour sélectionner les candidats à un emploi. Si les données utilisées par ce programme concernent principalement des hommes, le système peut avoir tendance à favoriser les candidatures masculines et à désavantager les femmes, même si elles possèdent les mêmes compétences.
 
-\section{Les conséquences}
+alors dans cet exemple, le système ne prend pas nécessairement une décision injuste de manière volontaire. Il reproduit plutôt certaines tendances présentes dans les informations qu'il a utilisées.
 
-Écrire ici.
+Les biais ne signifient pas toujours que les informations produites sont totalement fausses. Dans certains cas, les résultats peuvent être corrects, mais ils présentent une différence de traitement entre plusieurs catégories de personnes. Le problème concerne donc surtout l'équilibre et l'équité des résultats.
 
+On peut distinguer plusieurs types de biais :
+
+\begin{itemize}
+    \item \textbf{a) Le biais de sélection :} Le biais de sélection apparaît lorsque les données utilisées ne représentent pas correctement l'ensemble de la population concernée. Certaines catégories de personnes peuvent être très présentes dans les données, tandis que d'autres sont peu représentées ou totalement absentes. Par exemple, un système de reconnaissance faciale entraîné principalement avec des photographies de personnes ayant des caractéristiques similaires peut rencontrer des difficultés lorsqu'il analyse des visages différents de ceux qu'il a appris à reconnaître. Ce type de biais peut limiter la capacité du système à fonctionner correctement pour tous les utilisateurs.
+    
+    \item \textbf{b) Le biais historique :} Le biais historique est lié aux inégalités et aux discriminations qui existent déjà dans les données du passé. L'intelligence artificielle peut reprendre ces anciennes tendances et les reproduire dans ses résultats. Par exemple, si une entreprise a toujours recruté principalement des personnes issues d'un même groupe, les informations concernant les anciens recrutements peuvent influencer un système automatique et l'amener à favoriser les mêmes profils. Ainsi, même si le système utilise des données réelles, les résultats peuvent rester injustes parce que ces données reflètent une situation déséquilibrée.
+    
+    \item \textbf{c) Le biais social et culturel :} Ce biais apparaît lorsque les réponses d'un système sont influencées par certaines idées, habitudes ou représentations propres à une société ou à une culture. Par exemple, un outil d'intelligence artificielle peut associer certains métiers principalement aux hommes et d'autres aux femmes. Il peut également présenter certaines cultures de manière limitée ou utiliser des représentations qui ne correspondent pas à la diversité réelle des sociétés. Ce phénomène peut renforcer des stéréotypes et donner une image incomplète de la réalité.
+    
+    \item \textbf{d) Le biais de représentation :} Le biais de représentation apparaît lorsque certaines catégories de personnes, de langues ou de situations ne sont pas suffisamment présentes dans les données utilisées par le système. Par exemple, un outil de traduction peut fournir de bons résultats pour les langues les plus utilisées, comme le français et l'anglais, mais rencontrer davantage de difficultés avec des langues moins représentées dans ses données. Cela montre que les performances d'un système peuvent varier selon les groupes et les situations.
+    
+    \item \textbf{e) Le biais de confirmation :} Le biais de confirmation correspond à une tendance à privilégier les informations qui correspondent à une idée déjà présente, au lieu de prendre en considération différents points de vue. Dans le domaine de l'intelligence artificielle, ce phénomène peut apparaître lorsqu'un système présente davantage les informations qui vont dans le même sens qu'une idée ou une représentation dominante. Par exemple, lorsqu'un utilisateur recherche des informations sur un sujet controversé, un système peut lui présenter principalement des réponses qui confirment un seul point de vue et négliger les autres opinions.
+\end{itemize}
+
+En général, les biais peuvent donc influencer la manière dont l'intelligence artificielle analyse les informations et produit ses résultats. Ils peuvent concerner les personnes, les langues, les cultures ou encore les décisions prises dans différents domaines.
+
+\subsection{Définition des hallucinations de l'intelligence artificielle}
+
+Les hallucinations de l'intelligence artificielle désignent les situations dans lesquelles un système produit des informations fausses, inventées ou qui ne correspondent pas à la réalité, tout en les présentant d'une manière qui semble correcte et convaincante.
+
+Ce phénomène est particulièrement connu dans les outils d'intelligence artificielle générative, comme les programmes capables de rédiger des textes, de répondre à des questions, de traduire des documents ou de produire des résumés.
+
+Contrairement à une simple erreur de formulation, une hallucination peut contenir des informations entièrement inventées ou mélanger des éléments réels et incorrects.
+
+Par exemple, un utilisateur peut demander à un outil d'intelligence artificielle de présenter la biographie d'un chercheur. Le système peut donner son nom, son parcours universitaire et ses publications. Cependant, certaines informations peuvent être inventées ou attribuées à la mauvaise personne.
+
+Un autre exemple concerne les références bibliographiques. Lorsqu'un étudiant demande des sources pour préparer un rapport, l'intelligence artificielle peut proposer le titre d'un livre, le nom d'un auteur et une date de publication qui semblent réels, alors que cette référence n'existe pas.
+
+Les hallucinations peuvent prendre plusieurs formes :
+
+\begin{itemize}
+    \item \textbf{a) L'invention de faits :} Le système peut présenter comme réelles des informations qui n'ont jamais existé. Il peut, par exemple, inventer une date, un événement, un nom ou une statistique.
+    
+    \item \textbf{b) La déformation des informations :} L'intelligence artificielle peut utiliser des informations réelles, mais les présenter de manière incorrecte. Elle peut modifier une date, confondre deux événements ou attribuer une déclaration à une personne qui ne l'a jamais faite.
+    
+    \item \textbf{c) Les références fictives :} Dans certains cas, le système peut créer des références à des articles scientifiques, des livres ou des sites Internet qui n'existent pas réellement. Cette situation est particulièrement problématique dans les recherches universitaires.
+    
+    \item \textbf{d) Les réponses sans fondement suffisant :} Lorsqu'un système ne possède pas assez d'informations pour répondre correctement, il peut parfois produire une réponse qui semble logique, mais qui n'est pas confirmée par des faits.
+    
+    \item \textbf{e) Les explications incorrectes :} Les hallucinations peuvent également apparaître dans les explications scientifiques ou techniques. Le système peut proposer une formule, une définition ou une démonstration qui semble correcte, mais qui contient des erreurs.
+\end{itemize}
+
+Il est important de comprendre qu'une réponse bien organisée et rédigée dans un langage correct n'est pas forcément une réponse vraie. La qualité de la présentation ne garantit pas l'exactitude des informations.
+
+\section{Les causes des biais et des hallucinations}
+
+Les biais et les hallucinations peuvent apparaître pour plusieurs raisons. Même si ces deux phénomènes sont différents, certaines de leurs causes sont liées à la qualité des informations utilisées et aux limites des systèmes d'intelligence artificielle.
+
+\subsection{Les causes des biais}
+
+\begin{itemize}
+    \item \textbf{a) La qualité insuffisante des données :} La qualité des données joue un rôle essentiel dans les résultats produits par l'intelligence artificielle. Lorsque les informations utilisées contiennent des erreurs, des inégalités ou des représentations incomplètes, le système peut reproduire ces problèmes dans ses résultats. Par exemple, si les données concernant les candidats à un emploi présentent des différences injustifiées entre les hommes et les femmes, un système entraîné avec ces données peut reproduire cette différence. Le problème est que le système apprend à partir des informations disponibles, sans toujours distinguer les situations normales des situations injustes.
+    
+    \item \textbf{b) Le manque de diversité des données :} Une autre cause importante est le manque de diversité dans les informations utilisées. Lorsque certaines catégories de personnes ou certaines situations sont peu représentées, le système risque de donner des résultats moins adaptés à ces catégories. Par exemple, une application de reconnaissance vocale entraînée principalement avec une seule façon de parler peut avoir des difficultés à comprendre les personnes qui possèdent un accent différent. De la même manière, un système utilisé dans plusieurs pays peut rencontrer des difficultés s'il a été principalement développé à partir d'informations provenant d'une seule région.
+    
+    \item \textbf{c) Les préjugés présents dans la société :} Les données utilisées par l'intelligence artificielle proviennent souvent de documents, de textes, d'images et d'autres informations créés par les êtres humains. Ces informations peuvent contenir des opinions personnelles, des stéréotypes et des préjugés sociaux. Par conséquent, l'intelligence artificielle peut reprendre certaines de ces représentations et les faire apparaître dans ses réponses. Par exemple, si plusieurs textes associent un métier à un seul genre, un système peut apprendre cette association et la reproduire lorsqu'un utilisateur lui demande de présenter ce métier.
+    
+    \item \textbf{d) Les choix effectués lors de la conception :} Les décisions prises pendant la création d'un système peuvent également influencer ses résultats. Les concepteurs choisissent les informations à utiliser, les objectifs à atteindre et les critères à prendre en considération. Si certains aspects importants ne sont pas suffisamment pris en compte, le système peut produire des résultats déséquilibrés. Par exemple, un programme de sélection des candidats peut accorder une grande importance à l'expérience professionnelle et ne pas prendre suffisamment en considération d'autres compétences importantes.
+    
+    \item \textbf{e) Le manque de prise en compte des différences entre les utilisateurs :} Les utilisateurs ne possèdent pas tous les mêmes caractéristiques, les mêmes besoins ou les mêmes habitudes. Un système conçu principalement pour une catégorie de personnes peut ne pas fonctionner de la même manière pour les autres. Cette situation peut provoquer des différences dans la qualité des résultats obtenus. Par exemple, une application développée pour comprendre principalement le français standard peut rencontrer des difficultés avec certaines expressions régionales ou certaines façons de parler.
+    
+    \item \textbf{f) La généralisation excessive :} Parfois, un système utilise des informations provenant d'un groupe particulier pour produire des résultats concernant une population beaucoup plus large. Cette généralisation peut créer des erreurs, car les caractéristiques d'un groupe ne correspondent pas nécessairement à celles de tous les autres groupes. Par exemple, un système qui apprend à partir des habitudes d'achat d'un petit groupe de consommateurs peut produire des recommandations qui ne correspondent pas aux besoins des autres utilisateurs.
+    
+    \item \textbf{g) Le manque de diversité dans les points de vue :} Les informations disponibles peuvent présenter principalement certaines opinions ou certaines expériences, tandis que d'autres points de vue restent peu présents. Dans ce cas, les résultats produits par le système peuvent donner une représentation limitée d'un sujet. Par exemple, un outil qui analyse des textes provenant principalement d'une seule région peut avoir une vision incomplète des habitudes et des traditions d'autres régions. Cette situation peut influencer les réponses données aux utilisateurs et produire des résultats qui ne prennent pas suffisamment en considération la diversité des expériences humaines.
+\end{itemize}
+
+\subsection{Les causes des hallucinations}
+
+\begin{itemize}
+    \item \textbf{a) Les limites des données d'entraînement :} Les systèmes d'intelligence artificielle apprennent à partir de grandes quantités d'informations. Cependant, ces informations ne sont pas toujours complètes, exactes ou récentes. Lorsqu'un système rencontre une question concernant un sujet sur lequel il possède peu d'informations fiables, il peut produire une réponse incorrecte. Par exemple, un outil peut donner des informations anciennes sur une personnalité ou un événement récent parce que ses connaissances ne sont pas suffisamment actualisées.
+    
+    \item \textbf{b) Le fonctionnement des modèles génératifs :} Les modèles génératifs produisent des réponses en utilisant les modèles appris à partir de leurs données d'entraînement. Ils cherchent à construire une suite de mots qui correspond à la demande de l'utilisateur. Cependant, produire une phrase cohérente ne signifie pas nécessairement produire une information vraie. Le système peut construire une réponse qui semble naturelle sans disposer d'une confirmation réelle de tous les détails présentés. C'est l'une des raisons pour lesquelles les hallucinations peuvent apparaître même dans des réponses bien rédigées.
+    
+    \item \textbf{c) Le manque de contexte dans les questions :} La manière de poser une question peut influencer la réponse obtenue. Lorsqu'une demande est trop générale, imprécise ou manque de détails, l'intelligence artificielle peut mal comprendre l'objectif de l'utilisateur. Par exemple, si une personne demande simplement : « Présente-moi le professeur Martin », sans donner d'autres informations, le système peut confondre plusieurs personnes portant le même nom et fournir une biographie incorrecte.
+    
+    \item \textbf{d) La difficulté à distinguer les informations fiables des informations incorrectes :} Toutes les informations disponibles ne possèdent pas le même niveau de fiabilité. Certaines peuvent être contradictoires, incomplètes ou contenir des erreurs. Lorsqu'un système utilise plusieurs informations différentes, il peut parfois produire une réponse qui mélange des éléments exacts et incorrects. Cette situation est particulièrement visible lorsqu'il doit répondre à des questions concernant des sujets complexes ou peu connus.
+    
+    \item \textbf{e) La production de réponses très détaillées :} Les systèmes génératifs sont capables de produire des textes longs et bien organisés. Cependant, lorsqu'ils doivent répondre à une question difficile ou très précise, ils peuvent ajouter des détails qui ne sont pas confirmés. Par exemple, lorsqu'un utilisateur demande une explication sur une étude scientifique peu connue, le système peut présenter des résultats, des dates ou des noms de chercheurs qui ne correspondent pas à la véritable étude.
+    
+    \item \textbf{f) Les limites des connaissances du système :} Un système d'intelligence artificielle ne possède pas nécessairement toutes les informations existantes. Il peut manquer de connaissances sur certains événements, certaines personnes ou certains domaines spécialisés. Malgré ces limites, il peut parfois produire une réponse avec un ton assuré, ce qui donne à l'utilisateur l'impression qu'il possède une information exacte.
+    
+    \item \textbf{g) La complexité de certaines demandes :} Certaines questions nécessitent plusieurs étapes de réflexion, des calculs précis ou la comparaison de nombreuses informations. Lorsque la demande est complexe, le système peut commettre des erreurs dans l'organisation des informations ou dans les détails de sa réponse. Par exemple, lorsqu'un utilisateur demande une analyse complète d'un document scientifique, le système peut confondre certains résultats ou présenter une conclusion qui ne correspond pas exactement au contenu étudié.
+    
+    \item \textbf{h) L'absence de vérification de certaines informations :} Certains systèmes produisent leurs réponses sans consulter directement une source extérieure pour confirmer chaque information. Ils peuvent donc proposer un résultat qui semble logique sans avoir vérifié tous les faits présentés. Par exemple, lorsqu'un utilisateur demande une information précise sur une loi ou une publication récente, le système peut donner une réponse qui ne correspond plus à la situation actuelle. Cette difficulté montre que les informations produites ne sont pas toujours accompagnées d'une vérification suffisante.
+\end{itemize}
+
+\section{Les manifestations des biais et des hallucinations}
+
+Les biais et les hallucinations ne restent pas seulement des notions théoriques. Ils peuvent apparaître dans les résultats de différents outils d'intelligence artificielle et influencer les activités des utilisateurs. Leurs manifestations sont différentes selon le domaine d'utilisation et le type de système concerné.
+
+\subsection{Les manifestations des biais}
+
+\begin{itemize}
+    \item \textbf{a) La discrimination dans le recrutement :} L'une des manifestations les plus connues des biais concerne le domaine du recrutement. Certains systèmes utilisés pour analyser les candidatures peuvent favoriser certains profils au détriment d'autres. Par exemple, un outil peut donner une meilleure évaluation aux candidats qui possèdent un parcours semblable à celui des personnes recrutées auparavant. Cela peut désavantager des candidats pourtant qualifiés. Dans ce cas, les résultats ne dépendent pas uniquement des compétences des personnes, mais aussi des tendances présentes dans les informations utilisées par le programme.
+    
+    \item \textbf{b) Les erreurs dans la reconnaissance faciale :} Les systèmes de reconnaissance faciale peuvent présenter des différences de précision selon les personnes. Certains outils peuvent reconnaître plus facilement les visages qui ressemblent aux exemples présents dans leurs données d'apprentissage. Cette situation peut entraîner des difficultés pour certaines catégories d'utilisateurs et montrer que les résultats d'un système ne sont pas toujours équitables. Par exemple, un système peut identifier correctement certains visages, mais rencontrer davantage de difficultés avec des visages qui sont moins représentés dans ses données.
+    
+    \item \textbf{c) Les stéréotypes dans les réponses :} Les biais peuvent également apparaître dans les réponses écrites produites par les outils conversationnels. Par exemple, lorsqu'un utilisateur demande de décrire un métier, un système peut associer certains métiers aux hommes et d'autres aux femmes. Il peut aussi présenter certaines cultures.    
+                                                                                                                                              \end{itemize}
