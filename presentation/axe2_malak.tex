@@ -2,56 +2,98 @@
 
 \section{Axe 2 : Origines et mécanismes}
 
-\begin{frame}{Le cycle de vie d'un système d'IA}
+% Page 1 : origines des biais
+\begin{frame}{Les origines des biais}
 	\begin{columns}
-		\begin{column}{0.5\textwidth}
+		\begin{column}{0.55\textwidth}
+			Les biais viennent surtout des \textbf{données} d'apprentissage :
 			\begin{itemize}
-				\item On \textbf{collecte} des données
-				\item On \textbf{prépare} et on \textbf{analyse} les données
-				\item On \textbf{entraîne} et on \textbf{teste} le modèle
-				\item On \textbf{utilise} le modèle
+				\item des données \textbf{déséquilibrées}
+				\item des \textbf{préjugés humains}
+				\item des personnes \textbf{peu représentées}
 			\end{itemize}
 		\end{column}
-		\begin{column}{0.5\textwidth}
+		\begin{column}{0.45\textwidth}
+			\begin{center}
+				\includegraphics[width=\textwidth]{biais_donnees.png}
+			\end{center}
+		\end{column}
+	\end{columns}
+	\pause
+	\begin{exampleblock}{Exemple}
+		Une IA de recrutement peut favoriser certains profils, car ses données contiennent des préjugés.
+	\end{exampleblock}
+\end{frame}
+
+% Page 2 : mecanisme des biais
+\begin{frame}{Le mécanisme des biais}
+	\begin{columns}
+		\begin{column}{0.55\textwidth}
+			\begin{enumerate}
+				\item L'IA \textbf{reçoit} des données.
+				\item Elle \textbf{apprend} à partir de ces données.
+				\item Elle \textbf{reproduit} les préjugés présents.
+				\item Elle produit des résultats parfois \textbf{injustes}.
+			\end{enumerate}
+		\end{column}
+		\begin{column}{0.45\textwidth}
 			\begin{center}
 				\includegraphics[width=\textwidth]{machine-learning-life-cycle.png}
+				
 				Source : Tpoint Tech
 			\end{center}
 		\end{column}
 	\end{columns}
 	\pause
-	\begin{alertblock}{À retenir}
-		Un biais peut apparaître à \textbf{chaque étape}.
-	\end{alertblock}
+	\begin{exampleblock}{Exemple}
+		Si l'IA apprend à favoriser certains profils, elle continue à les favoriser lors de la sélection des candidats.
+	\end{exampleblock}
 \end{frame}
 
-\begin{frame}{Origines des biais}
-	\begin{itemize}
-		\item \textbf{Biais historique} : les données copient les injustices du passé
-		\item \textbf{Biais de représentation} : certains groupes sont absents des données
-		\item \textbf{Biais linguistique} : peu de textes en arabe, en amazighe et en darija
-	\end{itemize}
+% Page 3 : origines des hallucinations
+\begin{frame}{Les origines des hallucinations}
+	\begin{columns}
+		\begin{column}{0.55\textwidth}
+			Les hallucinations apparaissent à cause :
+			\begin{itemize}
+				\item du \textbf{manque} d'informations fiables
+				\item de données \textbf{incorrectes} ou \textbf{incomplètes}
+				\item des \textbf{limites} du modèle pour comprendre les questions
+			\end{itemize}
+		\end{column}
+		\begin{column}{0.45\textwidth}
+			\begin{center}
+				\includegraphics[width=\textwidth]{Hallucination_in_AI_Why_Large_Language_Models_Make_Things_Up_and_What_to_Do_About_It_cover.png}
+				
+				Source : Internet
+			\end{center}
+		\end{column}
+	\end{columns}
 	\pause
 	\begin{exampleblock}{Exemple}
-		Un outil de recrutement entraîné surtout sur des CV d'hommes favorise les hommes.
+		Sur une question d'histoire qu'elle ne maîtrise pas, l'IA peut inventer une date ou un événement.
 	\end{exampleblock}
-	\pause
-	\begin{block}{Amplification}
-		Le modèle favorise le groupe le plus nombreux :
-		\[
-		L = p \times L_{maj} + (1-p) \times L_{min}
-		\]
-	\end{block}
 \end{frame}
 
-\begin{frame}{Mécanismes des hallucinations}
-	\begin{center}
-		\includegraphics[width=0.8\textwidth]{Hallucination_in_AI_Why_Large_Language_Models_Make_Things_Up_and_What_to_Do_About_It_cover.png}
-		
-		Source : Internet
-	\end{center}
+% Page 4 : mecanisme des hallucinations
+\begin{frame}{Le mécanisme des hallucinations}
+	\begin{columns}
+		\begin{column}{0.55\textwidth}
+			\begin{enumerate}
+				\item L'utilisateur \textbf{pose} une question.
+				\item L'IA \textbf{analyse} la demande.
+				\item Elle \textbf{prédit} les mots et génère une réponse.
+				\item Elle peut donner une information \textbf{fausse} comme si elle était vraie.
+			\end{enumerate}
+		\end{column}
+		\begin{column}{0.45\textwidth}
+			\begin{center}
+				\includegraphics[width=\textwidth]{prediction_mots.png}
+			\end{center}
+		\end{column}
+	\end{columns}
 	\pause
-	\begin{alertblock}{Pourquoi ?}
-		Le modèle choisit le mot le plus \textbf{probable}, pas le mot \textbf{vrai}.
+	\begin{alertblock}{En résumé}
+		Les biais rendent les résultats \textbf{injustes}, les hallucinations donnent de \textbf{fausses informations} : il faut toujours \textbf{vérifier} les réponses de l'IA.
 	\end{alertblock}
 \end{frame}
